@@ -30,6 +30,11 @@ Una entrada por sesión, la más reciente arriba. Tres líneas bastan.
 
 ## Sesiones
 
+### 2026-12-05 · S1-10: clases Nodo, Arista y Mina · 2 h
+- Hice: escribí `src/mina.py` con `Nodo` y `Arista` como `@dataclass(frozen=True)` y `Mina` con `nodos`, `aristas` y `adyacencia`. Se eligió A′: `Mina.agregar_nodo` es el único lugar que calcula `z = -(nivel - 1) * altura_nivel_m`, y `Arista.longitud` es una `property` a 3 ejes que no se guarda. `vecinos` devuelve `(arista, nodo)` y cada arista se registra en las dos direcciones. Comprobado en el intérprete: `int_1` da 2 vecinos, `sal_1` da 1, y el duplicado invertido, el bucle y el extremo inexistente lanzan `ValueError`.
+- Falló / dudas: primero generé el `id` de la arista en `__post_init__` con `object.__setattr__`: era un campo no declarado (invisible en `repr`/`eq`), dependía del orden de los extremos y contradecía D22. En un ejemplo puse id `rampa_...` con `labor` en `galeria` (dos verdades) y otro donde esperaba 42.4264 con 0 m horizontales (es 30.0; los 42.4264 exigen 30 m horizontales). Quedan ajustes menores: anotar `labor: str`, corregir el mensaje de `hasta_id` (dice "ya existe" cuando falta), y borrar el bloque comentado. Horas estimadas, sin medir.
+- Siguiente paso exacto: aplicar esos ajustes, commit `feat: clases Nodo, Arista y Mina (S1-10)` en `luis/s1-10`, push, PR con `Closes #12`, review de A y merge; comprobar en `main` que `contexto.md` quede en 14 de 20. Después: decidir el recorte del sprint 1 (S1-11 al sprint 2; S1-15/S1-16 fuera) y cerrar con S1-18 (retro, capítulos y tag `semana-02`).
+
 ### 2026-11-26 · S1-17: borrador de 5 reglas · 1 h
 - Hice: cerramos el borrador del catálogo con cinco reglas y una cadena de cuatro pasos (R1 CO alerta → R2 riesgo alto → R3 peligro inmediato → R4 cierre) más R5 (O₂ < 19,5 % → alerta). Agregamos "escalada" al glosario y anotamos que las ramas `luis/motor-python`, `luis/pulir-prototipo-web` y `revert-23-luis/nivel-1-entrega` se ignoran por ahora. Corregimos el ejemplo de D23, que usaba 30 ppm y cerraba en riesgo alto.
 - Falló / dudas: el ejemplo de D23 contradecía D09/D12 y el umbral de 25 ppm; se detectó al escribir R3. Se descartó la regla de costo ×2 porque D23 reserva los multiplicadores para el Nivel 2. Los nombres de prueba (`test_cadena_co`, `test_o2_alerta`) son provisionales hasta S1-15. Horas estimadas, sin medir.

@@ -2,10 +2,10 @@
 
 ## Estado actual
 - Sprint: 1 (semanas 1–2) · 21 nov – 5 dic 2026 · Objetivo: motor mínimo + cargador JSON
-- S1-00, S1-01, S1-02, S1-03, S1-03b, S1-04, S1-05, S1-06, S1-07, S1-08, S1-09, S1-12 y S1-17 cerradas y fusionadas (13 de 20 tarjetas); 7 en Ready, nada en In Progress ni en In Review; `main` sincronizada (`9f48d88`).
-- Existe en src/: (nada aún)
+- S1-00, S1-01, S1-02, S1-03, S1-03b, S1-04, S1-05, S1-06, S1-07, S1-08, S1-09, S1-10, S1-12 y S1-17 cerradas y fusionadas (14 de 20 tarjetas); 6 en Ready, nada en In Progress ni en In Review; `main` sincronizada (merge de S1-10).
+- Existe en src/: `mina.py` (`Nodo`, `Arista` y `Mina`); sin cargador ni pruebas todavía.
 - Semana 1: umbrales, nivelación de Python, Git/PR, JSON y motor (teoría) listos; S1-09 cerrada.
-- Siguiente: B: S1-10 (clases `Nodo`, `Arista` y `Mina`, #12) → S1-11; A: S1-13 en pareja (dueño A) cuando B cierre S1-10. S1-12 desbloqueó S1-13; S1-10 desbloquea S1-11.
+- Siguiente: decidir el recorte del sprint 1 (S1-11 al sprint 2; S1-15 y S1-16 fuera) y cerrar con S1-18 (retro, capítulos, tag `semana-02`).
 
 ## Comandos
 - (se agregan cuando existan)
@@ -26,6 +26,7 @@
 - Cuando una decisión mueve una tarea de sprint, actualizar los cuatro lugares: tabla de `sprints.md`, cronograma, tabla del sprint en `kanban.md` y títulos del Backlog. "Varios mineros" estaba en Nivel 1 en `alcance.md` y en el Sprint 3 en `sprints.md` a la vez.
 - Al cerrar una tarjeta, comprobar el contenido de `contexto.md` en `main` después del merge (`git show origin/main:docs/contexto.md`), no solo que exista el commit que dice "actualizar contexto". Ya falló dos veces: 516f52d (2026-11-25) y el PR #35 (2026-11-26), que dejó el estado en 10 de 20 al cerrar S1-12. Tercera vez: 9f48d88 (PR #37, 2026-11-27) dejó el estado en 12 de 20 al cerrar S1-17.
 - El número de issue no coincide con el ID de la tarjeta (S1-17 = #19, S1-15 = #17): confirmar el número en el tablero antes de escribir `Closes #N`; no copiarlo de la tabla del kanban.
+- En un `@dataclass(frozen=True)`, un atributo creado con `object.__setattr__` en `__post_init__` no es un campo: no está en `__init__`, ni en `__repr__`, ni en `__eq__`. Declarar el campo y pasarlo. Y un id derivado de otros campos crea dos verdades y cambia según el orden (pasó con `Arista.id` en S1-10).
 
 ## Pendientes que no son del sprint actual
 - Ramas remotas `luis/motor-python`, `luis/pulir-prototipo-web` y `revert-23-luis/nivel-1-entrega`: **ignorar por ahora**. No estorban, no bloquean el sprint 1 y no se revisan, fusionan ni borran hasta que el equipo lo mencione.
