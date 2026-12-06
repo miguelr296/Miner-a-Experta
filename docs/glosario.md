@@ -170,7 +170,8 @@ Todas las siglas y términos técnicos usados en el proyecto, explicados para qu
 | **Python** | Lenguaje de programación del proyecto. |
 | **JSON** | Formato de texto para datos estructurados. Ahí se describe la mina y los escenarios. |
 | **Esquema (JSON)** | Descripción de qué campos lleva un archivo JSON, de qué tipo son y cuáles son obligatorios. El de la mina está en D22 y el cargador lo verifica. |
-| **Valor derivado** | Dato que no se guarda porque se calcula a partir de otros (la altura `z` de un nodo, la longitud de una arista). Se guarda un solo origen para que no se contradigan (D22). |
+| **Valor derivado** | Dato que se calcula a partir de otros (la altura `z` de un nodo, la longitud de una arista). En el JSON no se guarda; en memoria, un objeto inmutable puede materializarlo una vez (D22, D24). |
+| **Materializar** | Calcular un valor derivado una sola vez y guardarlo en un objeto inmutable, en vez de recalcularlo en cada uso (D24). El JSON sigue sin guardarlo (D22). |
 | **Codificación (`encoding`)** | Cómo se traducen los caracteres a bytes al leer o escribir un archivo. Usamos `utf-8` explícito; el valor por defecto de Windows (cp1252) corrompe "ñ" y "→". |
 | **`json.load` / `json.dump`** | Funciones del módulo `json` que leen y escriben un archivo. `json.loads`/`json.dumps` hacen lo mismo sobre texto. |
 | **`JSONDecodeError`** | Error que lanza `json` con un archivo mal formado; informa `lineno`, `colno` y `msg`. |

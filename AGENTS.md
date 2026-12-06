@@ -4,8 +4,8 @@ Proyecto académico (curso Sistemas Expertos, 2 integrantes: A y B). Todo en esp
 
 ## Estado actual
 
-- **Aún no hay código**: `src/` y `tests/` solo tienen `.gitkeep`; `data/escenarios/mina_prueba.json` existe desde S1-09. No existen manifiestos, dependencias, CI, linter ni comandos de build/test. No inventes comandos
-- Lo que existe es documentación en `docs/` más `BITACORA.md`. El plan es la fuente de verdad de lo que se debe construir.
+- **Hay código inicial**: `src/mina.py` con `Nodo`, `Arista` y `Mina` (D24); `tests/` solo tiene `.gitkeep`; `data/escenarios/mina_prueba.json` existe desde S1-09. No existen manifiestos, dependencias, CI, linter ni comandos de build/test. No inventes comandos
+- Lo que existe es documentación en `docs/`, `BITACORA.md` y `src/mina.py`. El plan es la fuente de verdad de lo que se debe construir.
 - Plan: 8 semanas, 4 sprints de 2 semanas. Puntos de control en las semanas 4 y 6 (reglas de recorte en `docs/plan/alcance.md`). La semana actual está en `docs/contexto.md`.
 
 ## Qué se construye
@@ -40,7 +40,7 @@ Las reglas traducen sensores en costos y cierres de aristas; el planificador con
 
 ## Reglas de documentación (obligatorias)
 
-- Cada decisión de diseño va a `docs/decisiones.md` (formato `Dnn`, siguiente: D23).
+- Cada decisión de diseño va a `docs/decisiones.md` (formato `Dnn`, siguiente: D25).
 - Cada regla nueva va a `docs/reglas.md` con la plantilla (categoría, SI, ENTONCES, prioridad, fuente, tipo de fuente, justificación, prueba). Cada regla tiene al menos una prueba pytest.
 - Cada sigla o término nuevo va a `docs/glosario.md` en la misma sesión (D14).
 - Un capítulo por semana en `docs/capitulos/semana-NN.md` desde `_plantilla.md`, enlazando al tag de la semana.

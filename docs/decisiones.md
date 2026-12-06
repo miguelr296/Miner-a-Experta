@@ -352,3 +352,28 @@ Secuencia: R1 liga `?t = tunel_int_1_int_2` y agrega `nivel_co = alerta`; R2 usa
 - S1-17 escribe las primeras 5 reglas en `docs/reglas.md` con esta misma estructura.
 - El cargador de S1-11 no cambia: la mina sigue siendo solo estructura.
 
+## D24 — Objetos de la mina: derivados materializados e inmutables
+
+**Fecha:** 2026-12-05
+**Decisión:** `Nodo` y `Arista` son `@dataclass(frozen=True)`; `Mina` es el único constructor de ambos. `z` se materializa una vez en `agregar_nodo` y `longitud` se calcula en cada lectura como `property`. El JSON sigue sin guardar `z` ni `longitud` (D22).
+
+| Clase | Campos | Derivado |
+|---|---|---|
+| `Nodo` | `id`, `x`, `y`, `z`, `nivel`, `tipo` | `z = -(nivel - 1) * altura_nivel_m`, al crear |
+| `Arista` | `id`, `desde: Nodo`, `hasta: Nodo`, `labor = "galeria"` | `longitud` como `property` en 3D |
+| `Mina` | `nombre`, `altura_nivel_m`, `nodos`, `aristas`, `adyacencia` | lista de adyacencia en ambas direcciones |
+
+`Mina` expone `agregar_nodo`, `agregar_arista` y `vecinos(nodo_id) -> list[tuple[Arista, Nodo]]`.
+
+**Por qué cada pieza:**
+
+- **`z` se materializa, no se recalcula.** Una `property` exigiría que el nodo conociera la altura, y cada nodo cargaría una copia de un dato de la mina: exactamente las dos verdades que D22 evita. Congelado el objeto, el valor no puede quedar viejo.
+- **`longitud` no se guarda.** Depende solo de los dos extremos, que ya tienen `z`; la arista se basta sola y no hay caché que se desincronice.
+- **`Arista` guarda objetos `Nodo`, no ids.** El cargador traduce id → objeto una vez y el planificador no repite búsquedas; los ids siguen en los diccionarios y en la traza.
+- **`vecinos` devuelve la arista junto con el nodo.** El motor cierra túneles por id de arista; con solo el nodo habría que buscarla otra vez.
+- **Los duplicados se validan en `Mina`, no en el cargador.** Id repetido, extremo inexistente, bucle y par duplicado son invariantes de la estructura; el cargador solo valida la forma del JSON (campos, tipos, listas cerradas) y deja subir el `ValueError`.
+
+**Alternativas consideradas:** (1) nodo sin `z` y distancias calculadas por la mina: descartada, obliga a pasar la mina a cada cálculo de costo; (2) `altura_nivel_m` en cada nodo: descartada, dos nodos del mismo nivel podrían quedar con `z` distintos; (3) `Arista` con ids en vez de objetos: descartada, búsquedas repetidas y errores de id.
+
+**Consecuencia:** la regla "los nodos se crean con `Mina.agregar_nodo`" es de uso, no la impone el lenguaje; el cargador de S1-11 y las pruebas la respetan.
+
